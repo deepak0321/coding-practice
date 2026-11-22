@@ -36,5 +36,14 @@ LAG() - Previous row value
 LEAD() - Next row Value
 PARTITION BY 
 
+DELETE
+DATEDIFF(date1,date2)
+CAST( expression AS datatype) .. exp CAST(sum/count AS DECIMAL(10,2)) Upto 2 Digit Decimal Points
+..ROUND(,2)
+
+
+Rule #1: After GROUP BY, every selected/filtering column must be either:
+In the GROUP BY
+Or wrapped in an aggregate function (COUNT, SUM, AVG, MIN, MAX, etc.)
 
 
