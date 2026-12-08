@@ -20,3 +20,7 @@ Runnable   -> run
 Callable   -> call
 
 Optional<T> is a class designed to wrap a value that may or may not present.
+
+Map -> putIfAbsent()
+
+Deque<> ArrayDeque<> instead of stack -> push(), peek(), pop().

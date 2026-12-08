@@ -47,3 +47,55 @@ In the GROUP BY
 Or wrapped in an aggregate function (COUNT, SUM, AVG, MIN, MAX, etc.)
 
 
+STRING CHECKS - LIKE % or REGEXP_LIKE(,'c') c->case sensitive , \\b word-boundary - followed by a non-word character (space, punctuation, end of string).
+
+If looking for missing related records, think:
+NOT EXISTS -> NOT EXISTS always takes a subquery
+NOT IN -> IN / NOT IN compare against a set, not a column
+LEFT JOIN ... IS NULL
+
+IF(condition, true_value, false_value)
+
+CASE
+    WHEN condition THEN value1
+    ELSE value2
+END
+
+
+MISTAKES :
+=> Use = not ==.
+=> LIKE / NOT LIKE must always be attached to a column
+
+
+Want the number of rows in each group: use COUNT(*).
+Want to skip NULLs in a nullable column: use COUNT(column).
+Want unique values: use COUNT(DISTINCT column).
+
+
+Function	         Purpose
+LEFT(col, n)	         First n characters
+RIGHT(col, n)            Last n characters
+SUBSTRING(col, start)	 String from position start
+UPPER()	                 Convert to uppercase
+LOWER()	                 Convert to lowercase
+CONCAT()	         Join strings
+
+
+IFNULL(,0) -> It evaluates the expression and returns 0 if the value is NULL
+COALESCE(,0) -> SAME PREFFERED !
+
+BETWEEN -> IS INCLUSIVE OF BOTH END RANGE VALUES
+
+DATE_ADD(date, INTERVAL number unit) -> return a new date after adding the specified interval.
+
+Every selected column that is not aggregated should generally appear in GROUP BY
+
+UNION - Removes Duplicate
+UNION ALL - Keeps Duplicate 
+
+COUNT(*) or COUNT(1) -> Counts Including Null
+COUNT(col) -> Counts Without Null
+
+"MIN/MAX per group + return associated row"
+ → Aggregate in a subquery, then join back (or use ROW_NUMBER())
+

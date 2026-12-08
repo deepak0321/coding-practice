@@ -101,7 +101,8 @@ Constructors aren’t inherited
 STACK is a legacy class from vector which its methods are synchronized so it adds locking overhead. So Deque can be used when its single-threaded.
 
 
-
+Autoboxing is the automatic conversion from a primitive to its wrapper. The compiler inserts the valueOf call for you.
+Unboxing is the reverse, converting a wrapper back to its primitive.
 
 
 
